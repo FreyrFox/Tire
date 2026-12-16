@@ -17,8 +17,24 @@
 
     * { box-sizing: border-box; }
 
-    body { min-width: 280px; margin: 0; padding: clamp(16px, 5vw, 36px); }
+    html { min-height: 100%; }
+    body {
+      min-width: 280px;
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(16px, 5vw, 36px);
+      display: flex;
+      flex-direction: column;
+    }
     main { width: min(100%, 700px); margin: 0 auto; }
+    footer {
+      width: min(100%, 700px);
+      margin: auto auto 0;
+      padding-top: 16px;
+      color: #64736d;
+      font-size: 12px;
+      line-height: 1.45;
+    }
     .brand-header { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
     .brand-logo { width: clamp(44px, 8vw, 56px); height: clamp(44px, 8vw, 56px); object-fit: contain; flex: 0 0 auto; }
     h1 { margin: 0; color: #0F4C5C; font-size: clamp(23px, 5vw, 28px); letter-spacing: -.03em; }
@@ -129,6 +145,10 @@
       </section>
     </section>
   </main>
+  <footer>
+    <strong>Note:</strong> Final out-the-door totals may vary (+/-) depending on which valve stem is actually used.
+    Valve stems range from $2.00 to $10.00, and this table is quoted using standard $5.00 valve stems.
+  </footer>
 
   <script>
     (() => {
