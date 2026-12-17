@@ -123,7 +123,7 @@
         </div>
         <label class="tax-choice" for="taxExempt">
           <input id="taxExempt" type="checkbox">
-          Native Status Card Holder (5%)
+          Native Status (5%)
         </label>
         <label class="tax-choice" for="over20">
           <input id="over20" type="checkbox">
@@ -193,7 +193,7 @@
         let markupText;
         let feeParts;
 
-        if (roundedWholesale >= 50 && roundedWholesale <= 95) {
+        if (roundedWholesale <= 95) {
           subtotal = roundedWholesale + 75 + (over20 ? 71 : 11);
           markupText = '$75 Markup';
           feeParts = over20
@@ -215,7 +215,7 @@
           feeParts = over20
             ? ['$30 Mount', '$30 Balance', '$5 Stem', '$6 Tire Tax']
             : ['$25 Mount', '$25 Balance', '$5 Stem', '$6 Tire Tax'];
-        } else if (roundedWholesale >= 400 && roundedWholesale <= 800) {
+        } else if (roundedWholesale >= 400) {
           subtotal = roundedWholesale * 1.25 + (over20 ? 71 : 61);
           markupText = '× 1.25 Markup';
           feeParts = over20
@@ -223,7 +223,7 @@
             : ['$25 Mount', '$25 Balance', '$5 Stem', '$6 Tire Tax'];
         } else {
           showEmpty();
-          message.textContent = 'Rounded wholesale must fall within $50–$800.';
+          message.textContent = 'Error.';
           return;
         }
 
