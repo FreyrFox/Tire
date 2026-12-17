@@ -37,6 +37,9 @@
     }
     .brand-header { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
     .brand-logo { width: clamp(44px, 8vw, 56px); height: clamp(44px, 8vw, 56px); object-fit: contain; flex: 0 0 auto; }
+    .brand-logo { cursor: pointer; }
+    .customer-view .controls { display: none; }
+    .customer-view .breakdown { color: #fff; }
     h1 { margin: 0; color: #0F4C5C; font-size: clamp(23px, 5vw, 28px); letter-spacing: -.03em; }
 
     .controls {
@@ -157,6 +160,7 @@
       const over20Input = document.getElementById('over20');
       const message = document.getElementById('message');
       const breakdown = document.getElementById('breakdown');
+      const customerViewButton = document.querySelector('.brand-logo');
       const currency = new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: 'USD',
@@ -235,6 +239,10 @@
           document.getElementById(`price${quantity}`).textContent = currency.format((perTireCents * quantity) / 100);
         }
       }
+
+      customerViewButton.addEventListener('click', () => {
+        document.body.classList.toggle('customer-view');
+      });
 
       wholesaleInput.addEventListener('input', updatePrices);
       taxExemptInput.addEventListener('change', updatePrices);
