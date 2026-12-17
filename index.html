@@ -118,7 +118,7 @@
         <div>
           <label for="wholesale">Wholesale Price Per Tire</label>
           <div class="input-wrap">
-            <input id="wholesale" type="number" min="0" inputmode="decimal" autocomplete="off">
+            <input id="wholesale" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off">
           </div>
         </div>
         <label class="tax-choice" for="taxExempt">
@@ -186,51 +186,46 @@
           return;
         }
 
-        const roundedCents = Math.ceil(inputCents / 500) * 500;
-        const roundedWholesale = roundedCents / 100;
+        const wholesale = inputCents / 100;
         const over20 = over20Input.checked;
         let subtotal;
         let markupText;
         let feeParts;
 
-        if (roundedWholesale <= 95) {
-          subtotal = roundedWholesale + 75 + (over20 ? 71 : 11);
+        if (wholesale < 100) {
+          subtotal = wholesale + 75 + (over20 ? 71 : 11);
           markupText = '$75 Markup';
           feeParts = over20
             ? ['$30 Mount', '$30 Balance', '$5 Stem', '$6 Tire Tax']
             : ['$5 Stem', '$6 Tire Tax'];
-        } else if (roundedWholesale >= 100 && roundedWholesale <= 245) {
+        } else if (wholesale < 250) {
           if (over20) {
-            subtotal = roundedWholesale * 1.4 + 71;
+            subtotal = wholesale * 1.4 + 71;
             markupText = '× 1.4 Markup';
             feeParts = ['$30 Mount', '$30 Balance', '$5 Stem', '$6 Tire Tax'];
           } else {
-            subtotal = roundedWholesale + 100 + 11;
+            subtotal = wholesale + 100 + 11;
             markupText = '$100 Markup';
             feeParts = ['$5 Stem', '$6 Tire Tax'];
           }
-        } else if (roundedWholesale >= 250 && roundedWholesale <= 395) {
-          subtotal = roundedWholesale * 1.2 + (over20 ? 71 : 61);
+        } else if (wholesale < 400) {
+          subtotal = wholesale * 1.2 + (over20 ? 71 : 61);
           markupText = '× 1.2 Markup';
           feeParts = over20
             ? ['$30 Mount', '$30 Balance', '$5 Stem', '$6 Tire Tax']
             : ['$25 Mount', '$25 Balance', '$5 Stem', '$6 Tire Tax'];
-        } else if (roundedWholesale >= 400) {
-          subtotal = roundedWholesale * 1.25 + (over20 ? 71 : 61);
+        } else {
+          subtotal = wholesale * 1.25 + (over20 ? 71 : 61);
           markupText = '× 1.25 Markup';
           feeParts = over20
             ? ['$30 Mount', '$30 Balance', '$5 Stem', '$6 Tire Tax']
             : ['$25 Mount', '$25 Balance', '$5 Stem', '$6 Tire Tax'];
-        } else {
-          showEmpty();
-          message.textContent = 'Error.';
-          return;
         }
 
         const taxRate = taxExemptInput.checked ? 0.05 : 0.13;
         const perTireCents = Math.round(subtotal * (1 + taxRate) * 100);
         const taxMultiplier = taxExemptInput.checked ? '1.05' : '1.13';
-        const wholesaleText = currency.format(roundedWholesale);
+        const wholesaleText = currency.format(wholesale);
         const markupLine = markupText.startsWith('×')
           ? `${wholesaleText} ${markupText}`
           : `${wholesaleText} + ${markupText}`;
