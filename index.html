@@ -682,15 +682,15 @@
               clonedDocument.body.classList.remove('customer-view');
               clonedDocument.body.classList.add('png-export');
               const originalFields = document.querySelectorAll(
-                '.information-field input[type="text"], .information-field input[type="tel"], .information-field input[type="number"], #authorizingInitials'
+                '.information-field input[type="text"], .information-field input[type="tel"], .information-field input[type="number"], #wholesale, #authorizingInitials'
               );
               const clonedFields = clonedDocument.querySelectorAll(
-                '.information-field input[type="text"], .information-field input[type="tel"], .information-field input[type="number"], #authorizingInitials'
+                '.information-field input[type="text"], .information-field input[type="tel"], .information-field input[type="number"], #wholesale, #authorizingInitials'
               );
               originalFields.forEach((originalField, index) => {
                 const clonedField = clonedFields[index];
                 const styles = getComputedStyle(originalField);
-                const fieldText = document.createElement('div');
+                const fieldText = clonedDocument.createElement('div');
                 fieldText.textContent = originalField.value;
                 Object.assign(fieldText.style, {
                   display: 'flex',
@@ -698,6 +698,7 @@
                   width: styles.width,
                   height: styles.height,
                   boxSizing: styles.boxSizing,
+                  marginTop: styles.marginTop,
                   paddingLeft: styles.paddingLeft,
                   paddingRight: styles.paddingRight,
                   border: styles.border,
