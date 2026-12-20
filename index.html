@@ -230,7 +230,9 @@
       border-bottom: 2px solid #F97316;
       outline: none;
     }
-    h2 { margin: 0; color: #0F4C5C; font-size: 16px; }
+    h2 { margin: 0; color: #0F4C5C; font-size: 20px; }
+    .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .retail-price { color: #0F4C5C; font-size: 20px; font-weight: 650; text-align: right; }
     .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
     .price-grid > div { min-width: 0; padding: 12px; border: 1px solid #e4e9e6; border-radius: 10px; }
     .price-grid > div > div:first-child { color: #64736d; font-size: 12px; font-weight: 650; text-transform: uppercase; }
@@ -421,6 +423,7 @@
       <section class="results" aria-labelledby="resultsTitle" aria-live="polite">
         <div class="results-head">
           <h2 id="resultsTitle">OTD Pricing Per Tire</h2>
+          <span class="retail-price" id="retailPrice" aria-live="polite"></span>
         </div>
         <div class="controls">
           <div>
@@ -435,7 +438,7 @@
           </label>
           <label class="tax-choice" for="over20">
             <input id="over20" type="checkbox" disabled>
-            20" And Over Rims
+            20" And Over Tires
           </label>
         </div>
         <div class="price-grid">
@@ -489,6 +492,7 @@
       const over20Input = document.getElementById('over20');
       const message = document.getElementById('message');
       const breakdown = document.getElementById('breakdown');
+      const retailPrice = document.getElementById('retailPrice');
       const customerViewButton = document.querySelector('.brand-logo');
       const brandContact = document.querySelector('.brand-contact');
       const menuToggle = document.getElementById('menuToggle');
@@ -778,6 +782,7 @@
           document.getElementById(`price${quantity}`).textContent = '—';
         }
         breakdown.textContent = '';
+        retailPrice.textContent = '';
       }
 
       function updatePrices() {
@@ -834,6 +839,7 @@
         const markedUpWholesale = tier.markupType === 'fixed'
           ? wholesale + tier.markup
           : wholesale * tier.markup;
+        retailPrice.textContent = `Our Retail: ${currency.format(markedUpWholesale)}`;
         const subtotal = markedUpWholesale + tier.mount + tier.balance + 5 + 6; // NOTE to bradley: the latter two are valve stem and tire tax.
         const markupText = tier.markupType === 'fixed'
           ? `$${tier.markup} Markup`
