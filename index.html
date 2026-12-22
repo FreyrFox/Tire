@@ -90,6 +90,7 @@
     .menu-item:hover { background: #f1f3f2; }
     .brand-contact { margin: 2px 0 0; color: #64736d; font-size: 12px; line-height: 1.45; }
     .customer-view .controls { display: none; }
+    .customer-view .shared-options { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr); }
     .customer-view .breakdown { display: none; }
     .customer-view #addQuote, .customer-view .remove-quote { display: none; }
     .customer-view .quote-toggle { pointer-events: none; cursor: default; }
@@ -115,10 +116,11 @@
 
     .controls {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       align-items: end;
     }
+    .shared-options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr); gap: 10px; align-items: end; }
 
     .controls > div > label { display: block; font-size: 14px; font-weight: 600; }
     .wholesale-input {
@@ -254,6 +256,8 @@
     .quote-card.is-collapsed .controls,
     .quote-card.is-collapsed .breakdown { display: none; }
     .quote-card.is-collapsed .quote-toolbar { margin-bottom: 4px; }
+    .pricing-row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 3fr); gap: 12px; align-items: end; }
+    .quote-card.is-collapsed .pricing-row, .customer-view .pricing-row { grid-template-columns: minmax(0, 1fr); }
     .results-head { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
     .retail-price { color: #0F4C5C; font-size: 20px; font-weight: 650; text-align: right; }
     .quote-action {
@@ -317,7 +321,7 @@
     .remove-quote::before { transform: translate(-50%, -50%) rotate(45deg); }
     .remove-quote::after { transform: translate(-50%, -50%) rotate(-45deg); }
     .quote-fields { margin: 0 0 8px; }
-    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e4e9e6; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0 0 6px; border: 0; }
     .price-grid > div { min-width: 0; padding: 0; border: 0; }
     .price-grid > div > div:first-child { color: #64736d; font-size: 12px; font-weight: 650; text-transform: uppercase; }
     .price { margin-top: 2px; font-size: clamp(12px, 4.1vw, 20px); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -335,11 +339,12 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
     }
-    .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .controls { grid-template-columns: minmax(0, 1fr); gap: 7px; }
     .controls > div { grid-column: auto; min-width: 0; }
     .controls > div > label { font-size: 12px; line-height: 1.2; }
-    .tax-choice { gap: 5px; padding: 6px; font-size: 11px; line-height: 1.2; overflow-wrap: anywhere; }
+    .tax-choice { gap: 5px; padding: 6px; font-size: 11px; line-height: 1.2; white-space: normal; }
     .tax-choice input { width: 18px; height: 18px; }
+    .pricing-row { grid-template-columns: minmax(70px, 1fr) minmax(0, 3fr); gap: 7px; }
     .pricing-heading h2 { font-size: 17px; }
     .pricing-heading .quote-action { min-height: 36px; padding: 6px 8px; font-size: 13px; }
     .results { padding: 12px; }
@@ -376,7 +381,7 @@
   }
 
   .vehicle-grid {
-    grid-template-columns: minmax(60px, 0.55fr) minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(60px, 0.55fr) minmax(0, 1fr) minmax(0, 1.35fr);
   }
 
   .information-field label {
@@ -412,14 +417,14 @@
 
   .customer-view .wholesaler-field { display: none; }
   .customer-view .vehicle-grid {
-    grid-template-columns: minmax(0, 0.6fr) repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
   }
 
     @media (max-width: 520px) {
       .quote-card .quote-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .customer-view .vehicle-grid {
-        grid-template-columns: minmax(0, 0.6fr) repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 7px;
       }
     }
@@ -435,13 +440,16 @@
       main, footer { width: 100%; }
       .brand-header { margin-bottom: 10px; }
       .action-menu { display: none !important; }
+      .shared-options { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr); gap: 6px; margin-bottom: 10px; }
+      .shared-options .tax-choice { min-height: 34px; gap: 6px; padding: 4px 7px; border-radius: 6px; font-size: 11px; }
+      .shared-options .tax-choice input { width: 16px; height: 16px; }
       .wholesaler-field { display: none !important; }
       .quote-toggle-hint, .quote-summary { display: none !important; }
       .quote-card.is-collapsed .quote-fields { display: grid; }
       .customer-information { margin-bottom: 10px !important; padding: 10px; }
       .customer-grid { margin-bottom: 0; }
       .customer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .quote-card .quote-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .quote-card .quote-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .quote-list { gap: 8px; }
       .results { padding: 10px; border-radius: 9px; break-inside: avoid; page-break-inside: avoid; }
       .quote-toolbar { margin-bottom: 6px; }
@@ -450,6 +458,7 @@
       .information-field input { height: 34px; font-size: 12px; }
       .quote-fields { margin-bottom: 0; }
       .controls, .breakdown, .quote-action { display: none !important; }
+      .pricing-row { grid-template-columns: minmax(0, 1fr); }
       .price-grid { gap: 6px; margin-top: 0; }
       .price-grid > div { padding: 7px 9px; }
       .price-grid > div > div:first-child { font-size: 10px; }
@@ -472,6 +481,11 @@
       overflow: visible;
     }
     body.png-export .action-menu { display: none !important; }
+    body.png-export .shared-options { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr); gap: 5px; margin-bottom: 6px; }
+    body.png-export .shared-options .tax-choice { min-height: 30px; gap: 5px; padding: 3px 6px; border-radius: 6px; font-size: 10px; }
+    body.png-export .shared-options .tax-choice input { width: 15px; height: 15px; }
+    body.png-export .shared-options .information-field label { font-size: 10px; }
+    body.png-export .shared-options .information-field input { height: 30px; font-size: 11px; }
     body.png-export .quote-action { display: none !important; }
     body.png-export .quote-toggle-hint, body.png-export .quote-summary { display: none !important; }
     body.png-export main, body.png-export footer { width: 700px; }
@@ -479,7 +493,7 @@
     body.png-export h1 { font-size: 22px; }
     body.png-export .brand-contact { font-size: 11px; }
     body.png-export .customer-information { margin-bottom: 10px !important; padding: 8px 10px; border-radius: 7px; }
-    body.png-export .customer-grid { margin-bottom: 0; gap: 12px; }
+    body.png-export .customer-grid { margin-bottom: 4px; gap: 12px; }
     body.png-export .information-field label { margin-bottom: 2px; color: #64736d; font-size: 11px; line-height: 1.2; }
     body.png-export .png-static-value { min-height: 16px; color: #23313a; font-size: 12px; line-height: 1.25; }
     body.png-export .pricing-heading { margin-bottom: 5px; }
@@ -488,7 +502,8 @@
     body.png-export .results { padding: 7px 9px; border: 1px solid #dce5e2; border-radius: 6px; }
     body.png-export .quote-toolbar { margin-bottom: 3px; }
     body.png-export .retail-price { color: #0F4C5C; font-size: 13px; }
-    body.png-export .quote-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 3px; }
+    body.png-export .quote-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 3px; }
+    body.png-export .pricing-row { display: block; }
     body.png-export .quote-meta { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: center; padding: 3px 0; border-top: 1px solid #edf0ef; border-bottom: 1px solid #edf0ef; color: #33434b; font-size: 11px; line-height: 1.25; }
     body.png-export .quote-meta strong { color: #0F4C5C; font-weight: 700; }
     body.png-export .price-grid { gap: 6px; margin-top: 4px; }
@@ -551,6 +566,20 @@
           <input id="wholesaler" type="tel" inputmode="tel" autocomplete="off" disabled>
         </div>
       </div>
+      <div class="shared-options" aria-label="Pricing settings for all options">
+        <div class="information-field">
+          <label for="tireSize">Size</label>
+          <input id="tireSize" class="size-input" type="text" autocomplete="off" disabled>
+        </div>
+        <label class="tax-choice">
+          <input class="over20-input" type="checkbox" disabled>
+          20&quot; And Over Tires
+        </label>
+        <label class="tax-choice">
+          <input class="tax-exempt-input" type="checkbox" disabled>
+          Native Status (5% GST)
+        </label>
+      </div>
     </div>
 
     <section aria-label="Tire pricing calculator">
@@ -580,29 +609,20 @@
             <div class="information-field">
               <label>Model<input class="model-input" type="text" autocomplete="off" disabled></label>
             </div>
-            <div class="information-field">
-              <label>Size<input class="size-input" type="text" autocomplete="off" disabled></label>
-            </div>
           </div>
-          <div class="controls">
-            <div>
-              <label>Wholesale Price
-                <input class="wholesale-input" type="text" inputmode="decimal" pattern="[0-9]*[.]?[0-9]*" autocomplete="off" disabled>
-              </label>
+          <div class="pricing-row">
+            <div class="controls">
+              <div>
+                <label>Wholesale Price
+                  <input class="wholesale-input" type="text" inputmode="decimal" pattern="[0-9]*[.]?[0-9]*" autocomplete="off" disabled>
+                </label>
+              </div>
             </div>
-            <label class="tax-choice">
-              <input class="tax-exempt-input" type="checkbox" disabled>
-              Native Status (5% GST)
-            </label>
-            <label class="tax-choice">
-              <input class="over20-input" type="checkbox" disabled>
-              20&quot; And Over Tires
-            </label>
-          </div>
-          <div class="price-grid">
-            <div><div>1 Tire</div><div class="price" data-quantity="1">—</div></div>
-            <div><div>2 Tires</div><div class="price" data-quantity="2">—</div></div>
-            <div><div>4 Tires</div><div class="price" data-quantity="4">—</div></div>
+            <div class="price-grid">
+              <div><div>1 Tire</div><div class="price" data-quantity="1">—</div></div>
+              <div><div>2 Tires</div><div class="price" data-quantity="2">—</div></div>
+              <div><div>4 Tires</div><div class="price" data-quantity="4">—</div></div>
+            </div>
           </div>
           <p class="breakdown"></p>
           <p class="message" role="status"></p>
@@ -639,6 +659,9 @@
       const authorizingStaffInput = document.getElementById('authorizingStaff');
       const quoteList = document.getElementById('quoteList');
       const addQuoteButton = document.getElementById('addQuote');
+      const taxExemptInput = document.querySelector('.tax-exempt-input');
+      const over20Input = document.querySelector('.over20-input');
+      const tireSizeInput = document.getElementById('tireSize');
       const toast = document.getElementById('toast');
       let toastTimer;
       const getGatedInputs = () => [...document.querySelectorAll('input:not(#authorizingInitials)')];
@@ -950,8 +973,6 @@
                 const wholesaleText = Number.isFinite(wholesaleValue) && wholesaleValue > 0
                   ? currency.format(wholesaleValue)
                   : '—';
-                const isNative = originalQuote.querySelector('.tax-exempt-input').checked;
-                const isOver20 = originalQuote.querySelector('.over20-input').checked;
                 const meta = clonedDocument.createElement('div');
                 meta.className = 'quote-meta';
 
@@ -964,8 +985,6 @@
                 };
 
                 addMeta('WHOLESALE', wholesaleText);
-                addMeta('TAX', isNative ? 'Native · 5% GST' : '13% HST');
-                addMeta('RIM', isOver20 ? '20″ And Over' : 'Under 20″');
                 clonedQuote.querySelector('.controls').replaceWith(meta);
               });
               renderedHeight = Math.max(1056, Math.ceil(clonedDocument.body.scrollHeight));
@@ -1053,7 +1072,7 @@
         }
 
         const wholesale = inputCents / 100;
-        const over20 = quote.querySelector('.over20-input').checked;
+        const over20 = over20Input.checked;
         let tier;
 
         // Per Tier Markup Maths; the numbers on the left are 20+, the numbers on the right are under-20. The markupType may be 'fixed' or 'rate' depending on a flat markup or percentage markup.
@@ -1103,7 +1122,7 @@
           '$6 Tire Tax'
         ];
 
-        const taxExempt = quote.querySelector('.tax-exempt-input').checked;
+        const taxExempt = taxExemptInput.checked;
         const taxRate = taxExempt ? 0.05 : 0.13;
         const perTireCents = Math.round(subtotal * (1 + taxRate) * 100);
         const taxMultiplier = taxExempt ? '1.05' : '1.13';
@@ -1121,9 +1140,10 @@
 
       function updateQuoteSummary(quote) {
         const supplier = quote.querySelector('.supplier-input').value.trim();
-        const parts = ['.make-input', '.model-input', '.size-input']
+        const parts = ['.make-input', '.model-input']
           .map((selector) => quote.querySelector(selector).value.trim())
           .filter(Boolean);
+        if (tireSizeInput.value.trim()) parts.push(tireSizeInput.value.trim());
         if (supplier) parts.unshift(`Supplier: ${supplier}`);
         quote.querySelector('.quote-summary').textContent = parts.length
           ? parts.join(' · ')
@@ -1132,8 +1152,8 @@
         const wholesale = wholesaleValue && Number.isFinite(Number(wholesaleValue))
           ? currency.format(Number(wholesaleValue))
           : '—';
-        const tax = quote.querySelector('.tax-exempt-input').checked ? '5% GST' : '13% HST';
-        const tireSize = quote.querySelector('.over20-input').checked ? '20″ and over' : 'Under 20″';
+        const tax = taxExemptInput.checked ? '5% GST' : '13% HST';
+        const tireSize = over20Input.checked ? '20″ and over' : 'Under 20″';
         quote.querySelector('.quote-summary-pricing').textContent = `Wholesale: ${wholesale} · Tax: ${tax} · Tires: ${tireSize}`;
       }
 
@@ -1195,6 +1215,59 @@
         getTextInputs().filter((input) => newQuote.contains(input)).forEach(fitInputText);
         newQuote.querySelector('.supplier-input').focus();
       }
+
+      function fillTestData() {
+        const hasExistingData = getGatedInputs().some((input) =>
+          input.type === 'checkbox' ? input.checked : input.value.trim() !== ''
+        );
+        if (hasExistingData && !window.confirm('Replace the current estimate with test data?')) return;
+
+        const selectedStaff = authorizingStaffInput.value || authorizingStaffInput.options[1].value;
+        quoteList.querySelectorAll('.quote-card').forEach((quote, index) => {
+          if (index > 0) quote.remove();
+        });
+        getGatedInputs().forEach((input) => {
+          if (input.type === 'checkbox') input.checked = false;
+          else input.value = '';
+          if (input.matches('.wholesale-input')) lastWholesaleValues.set(input, '');
+        });
+        document.getElementById('authorizingInitials').value = '';
+        document.body.classList.remove('customer-view');
+        authorizingStaffInput.value = selectedStaff;
+        updateStaffGate();
+
+        const setValue = (input, value) => {
+          input.value = value;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+        setValue(document.getElementById('customerName'), 'Bradley Fox');
+        setValue(telephoneInput, '1234567890');
+        setValue(tireSizeInput, '275/55R20');
+        over20Input.checked = true;
+        over20Input.dispatchEvent(new Event('change', { bubbles: true }));
+
+        const options = [
+          { supplier: 'National Tire', make: 'Michelin', model: 'Defender LTX M/S2', wholesale: '235.00' },
+          { supplier: 'TireLink', make: 'Goodyear', model: 'Wrangler Steadfast HT', wholesale: '265.00' },
+          { supplier: 'Part Source', make: 'Continental', model: 'TerrainContact H/T', wholesale: '290.00' }
+        ];
+        options.forEach((option, index) => {
+          if (index > 0) addQuote();
+          const quote = quoteList.querySelectorAll('.quote-card')[index];
+          setValue(quote.querySelector('.supplier-input'), option.supplier);
+          setValue(quote.querySelector('.make-input'), option.make);
+          setValue(quote.querySelector('.model-input'), option.model);
+          setValue(quote.querySelector('.wholesale-input'), option.wholesale);
+        });
+        updateOptionLabels();
+        updateRemoveQuoteButtons();
+        updatePrices();
+        showToast('Sample test data loaded. Prices are illustrative.');
+      }
+
+      document.querySelector('footer strong').addEventListener('click', (event) => {
+        if (event.detail === 3) fillTestData();
+      });
 
       customerViewButton.addEventListener('click', () => {
         document.body.classList.toggle('customer-view');
@@ -1273,15 +1346,13 @@
           }
         }
         fitInputText(input);
-        if (input.matches('.supplier-input, .make-input, .model-input, .size-input, .wholesale-input')) updateQuoteSummary(quote);
+        if (input.matches('.supplier-input, .make-input, .model-input, .wholesale-input')) updateQuoteSummary(quote);
         if (input.matches('.wholesale-input')) updateQuotePrices(quote);
       });
-      quoteList.addEventListener('change', (event) => {
-        const input = event.target;
-        if (!input.matches('.tax-exempt-input, .over20-input')) return;
-        const quote = input.closest('.quote-card');
-        updateQuotePrices(quote);
-        updateQuoteSummary(quote);
+      taxExemptInput.addEventListener('change', updatePrices);
+      over20Input.addEventListener('change', updatePrices);
+      tireSizeInput.addEventListener('input', () => {
+        quoteList.querySelectorAll('.quote-card').forEach(updateQuoteSummary);
       });
 
       authorizingStaffInput.addEventListener('change', updateStaffGate);
