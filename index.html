@@ -576,7 +576,7 @@
         </div>
         <label class="tax-choice">
           <input class="over20-input" type="checkbox" disabled>
-          20&quot; And Over Tires
+          20&quot; And Over Rims
         </label>
         <label class="tax-choice">
           <input class="tax-exempt-input" type="checkbox" disabled>
@@ -1157,7 +1157,7 @@
           : '—';
         const tax = taxExemptInput.checked ? '5% GST' : '13% HST';
         const tireSize = over20Input.checked ? '20″ and over' : 'Under 20″';
-        quote.querySelector('.quote-summary-pricing').textContent = `Wholesale: ${wholesale} · Tax: ${tax} · Tires: ${tireSize}`;
+        quote.querySelector('.quote-summary-pricing').textContent = `Wholesale: ${wholesale} · Tax: ${tax} · Rims: ${tireSize}`;
       }
 
       function setQuoteExpanded(quote, expanded) {
