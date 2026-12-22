@@ -270,6 +270,27 @@
     .quote-action:hover { background: #eef5f6; }
     .quote-action:disabled { opacity: .5; cursor: not-allowed; }
     .quote-action:focus-visible { outline: 3px solid #0F4C5C; outline-offset: 2px; }
+    .pricing-heading #addQuote {
+      position: relative;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 0;
+      font-size: 0;
+    }
+    #addQuote::before, #addQuote::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: currentColor;
+      content: "";
+    }
+    #addQuote::before { transform: translate(-50%, -50%); }
+    #addQuote::after { transform: translate(-50%, -50%) rotate(90deg); }
     .remove-quote {
       position: relative;
       display: grid;
