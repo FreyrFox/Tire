@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/x-icon" href="./favicon.png">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fox Tire OTD Estimate</title>
@@ -23,12 +23,14 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
     }
     body {
       min-width: 280px;
       min-height: 100vh;
       margin: 0;
       padding: clamp(16px, 5vw, 36px);
+      padding-inline: calc(clamp(16px, 5vw, 36px) + 10px);
       display: flex;
       flex-direction: column;
     }
@@ -41,8 +43,8 @@
       font-size: 12px;
       line-height: 1.45;
     }
-    .brand-header { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
-    .brand-copy { min-width: 0; }
+    .brand-header { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: 12px; margin: 0 0 20px; padding: 10px; }
+    .brand-copy { flex: 1 1 auto; min-width: 0; }
     .brand-logo { width: clamp(44px, 8vw, 56px); height: clamp(44px, 8vw, 56px); object-fit: contain; flex: 0 0 auto; }
     .brand-logo { cursor: pointer; }
     .action-menu { position: relative; flex: 0 0 auto; }
@@ -89,6 +91,10 @@
     .brand-contact { margin: 2px 0 0; color: #64736d; font-size: 12px; line-height: 1.45; }
     .customer-view .controls { display: none; }
     .customer-view .breakdown { display: none; }
+    .customer-view #addQuote, .customer-view .remove-quote { display: none; }
+    .customer-view .quote-toggle { pointer-events: none; cursor: default; }
+    .customer-view .quote-toggle-hint, .customer-view .quote-summary { display: none !important; }
+    .customer-view .quote-card.is-collapsed .quote-fields { display: grid; }
     .customer-view #saveAction { display: none; }
     h1 { margin: 0; color: #0F4C5C; font-size: clamp(23px, 5vw, 28px); letter-spacing: -.03em; }
     .brand-contact {
@@ -98,7 +104,7 @@
       font-weight: 400;
       letter-spacing: 0;
       line-height: 1.45;
-      white-space: nowrap;
+      white-space: normal;
     }
     .brand-address, .brand-phone {
       color: #23313a;
@@ -115,7 +121,7 @@
     }
 
     .controls > div > label { display: block; font-size: 14px; font-weight: 600; }
-    input[type="number"] {
+    .wholesale-input {
       display: block;
       width: 100%;
       height: 50px;
@@ -129,11 +135,12 @@
       font-size: 18px;
       font-variant-numeric: tabular-nums;
     }
-    input[type="number"]:focus-visible { outline: 3px solid #F97316; outline-offset: 1px; }
+    .wholesale-input:focus-visible { outline: 3px solid #F97316; outline-offset: 1px; }
 
     .tax-choice {
       display: flex;
       min-height: 50px;
+      min-width: 0;
       gap: 9px;
       align-items: center;
       padding: 8px 11px;
@@ -143,6 +150,7 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       user-select: none;
     }
     .tax-choice:focus-within { outline: 3px solid #F97316; outline-offset: 1px; }
@@ -231,12 +239,67 @@
       outline: none;
     }
     h2 { margin: 0; color: #0F4C5C; font-size: 20px; }
-    .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .pricing-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .quote-list { display: grid; gap: 10px; }
+    .results { margin-top: 0; padding: 12px; }
+    .quote-toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+    .quote-toggle { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; color: #0F4C5C; font: inherit; text-align: left; cursor: pointer; }
+    .quote-toggle:focus-visible { outline: 3px solid #0F4C5C; outline-offset: 3px; }
+    .quote-option { font-weight: 700; }
+    .quote-toggle-hint { color: #64736d; font-size: 12px; }
+    .quote-summary { display: none; margin: 0 0 4px; color: #53645d; font-size: 13px; overflow-wrap: anywhere; }
+    .quote-summary-pricing { font-size: 12px; }
+    .quote-card.is-collapsed .quote-summary { display: block; }
+    .quote-card.is-collapsed .quote-fields,
+    .quote-card.is-collapsed .controls,
+    .quote-card.is-collapsed .breakdown { display: none; }
+    .quote-card.is-collapsed .quote-toolbar { margin-bottom: 4px; }
+    .results-head { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
     .retail-price { color: #0F4C5C; font-size: 20px; font-weight: 650; text-align: right; }
-    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-    .price-grid > div { min-width: 0; padding: 12px; border: 1px solid #e4e9e6; border-radius: 10px; }
+    .quote-action {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid #0F4C5C;
+      border-radius: 8px;
+      background: #fff;
+      color: #0F4C5C;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quote-action:hover { background: #eef5f6; }
+    .quote-action:disabled { opacity: .5; cursor: not-allowed; }
+    .quote-action:focus-visible { outline: 3px solid #0F4C5C; outline-offset: 2px; }
+    .remove-quote {
+      position: relative;
+      display: grid;
+      width: 34px;
+      min-height: 34px;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: #64736d;
+      font-size: 0;
+    }
+    .remove-quote[hidden] { display: none; }
+    .remove-quote::before, .remove-quote::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 13px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: currentColor;
+      content: "";
+    }
+    .remove-quote::before { transform: translate(-50%, -50%) rotate(45deg); }
+    .remove-quote::after { transform: translate(-50%, -50%) rotate(-45deg); }
+    .quote-fields { margin: 0 0 8px; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e4e9e6; }
+    .price-grid > div { min-width: 0; padding: 0; border: 0; }
     .price-grid > div > div:first-child { color: #64736d; font-size: 12px; font-weight: 650; text-transform: uppercase; }
-    .price { margin-top: 8px; font-size: clamp(14px, 4.4vw, 22px); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price { margin-top: 2px; font-size: clamp(12px, 4.1vw, 20px); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .message { margin: 8px 0 0; color: #a1382d; font-size: 14px; }
     .breakdown { margin: 10px 0 0; color: #64736d; font-size: 12px; line-height: 1.45; text-transform: uppercase; }
 
@@ -254,11 +317,13 @@
     .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .controls > div { grid-column: auto; min-width: 0; }
     .controls > div > label { font-size: 12px; line-height: 1.2; }
-    .tax-choice { gap: 5px; padding: 6px; font-size: 11px; line-height: 1.2; }
+    .tax-choice { gap: 5px; padding: 6px; font-size: 11px; line-height: 1.2; overflow-wrap: anywhere; }
     .tax-choice input { width: 18px; height: 18px; }
+    .pricing-heading h2 { font-size: 17px; }
+    .pricing-heading .quote-action { min-height: 36px; padding: 6px 8px; font-size: 13px; }
     .results { padding: 12px; }
     .price-grid { gap: 7px; }
-    .price-grid > div { padding: 10px 7px; }
+    .price-grid > div { padding: 0; }
   }
 
   .information-box {
@@ -331,40 +396,106 @@
   }
 
     @media (max-width: 520px) {
+      .quote-card .quote-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .customer-view .vehicle-grid {
         grid-template-columns: minmax(0, 0.6fr) repeat(2, minmax(0, 1fr));
         gap: 7px;
       }
     }
 
-    @page {
-      size: letter;
-      margin: 0;
-    }
+    @page { size: letter; margin: 0; }
 
     @media print {
       body {
-        width: 8.5in;
-        min-height: 11in;
-        padding: 36px;
+        width: auto;
+        min-height: 0;
+        padding: 0 10px;
       }
-      main, footer { width: 700px; }
+      main, footer { width: 100%; }
+      .brand-header { margin-bottom: 10px; }
       .action-menu { display: none !important; }
       .wholesaler-field { display: none !important; }
-      .vehicle-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .controls, .breakdown { display: none !important; }
+      .quote-toggle-hint, .quote-summary { display: none !important; }
+      .quote-card.is-collapsed .quote-fields { display: grid; }
+      .customer-information { margin-bottom: 10px !important; padding: 10px; }
+      .customer-grid { margin-bottom: 0; }
+      .customer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .quote-card .quote-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .quote-list { gap: 8px; }
+      .results { padding: 10px; border-radius: 9px; break-inside: avoid; page-break-inside: avoid; }
+      .quote-toolbar { margin-bottom: 6px; }
+      .retail-price { font-size: 14px; }
+      .information-field label { margin-bottom: 3px; font-size: 11px; }
+      .information-field input { height: 34px; font-size: 12px; }
+      .quote-fields { margin-bottom: 0; }
+      .controls, .breakdown, .quote-action { display: none !important; }
+      .price-grid { gap: 6px; margin-top: 0; }
+      .price-grid > div { padding: 7px 9px; }
+      .price-grid > div > div:first-child { font-size: 10px; }
+      .price { margin-top: 4px; font-size: 17px; }
+      .authorizing-staff { margin-top: 10px; }
+      .authorizing-staff h2 { margin-bottom: 4px; }
+      .authorizing-staff-fields input, .authorizing-staff-fields select { height: 36px; font-size: 13px; }
+      .authorizing-signature small { margin-top: 2px; }
+      footer { margin: 10px auto 0; padding-top: 0; font-size: 9px; }
+      .quote-card, .customer-information, .authorizing-staff { break-inside: avoid; page-break-inside: avoid; }
+      #toast { display: none !important; }
     }
 
     body.png-export {
       width: 8.5in;
       min-width: 0;
       min-height: 11in;
-      height: 11in;
-      padding: 36px;
-      overflow: hidden;
+      height: auto;
+      padding: 24px 36px;
+      overflow: visible;
     }
     body.png-export .action-menu { display: none !important; }
+    body.png-export .quote-action { display: none !important; }
+    body.png-export .quote-toggle-hint, body.png-export .quote-summary { display: none !important; }
     body.png-export main, body.png-export footer { width: 700px; }
+    body.png-export .brand-header { margin-bottom: 8px; padding: 0; }
+    body.png-export h1 { font-size: 22px; }
+    body.png-export .brand-contact { font-size: 11px; }
+    body.png-export .customer-information { margin-bottom: 10px !important; padding: 8px 10px; border-radius: 7px; }
+    body.png-export .customer-grid { margin-bottom: 0; gap: 12px; }
+    body.png-export .information-field label { margin-bottom: 2px; color: #64736d; font-size: 11px; line-height: 1.2; }
+    body.png-export .png-static-value { min-height: 16px; color: #23313a; font-size: 12px; line-height: 1.25; }
+    body.png-export .pricing-heading { margin-bottom: 5px; }
+    body.png-export h2 { font-size: 15px; }
+    body.png-export .quote-list { gap: 6px; }
+    body.png-export .results { padding: 7px 9px; border: 1px solid #dce5e2; border-radius: 6px; }
+    body.png-export .quote-toolbar { margin-bottom: 3px; }
+    body.png-export .retail-price { color: #0F4C5C; font-size: 13px; }
+    body.png-export .quote-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 3px; }
+    body.png-export .quote-meta { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: center; padding: 3px 0; border-top: 1px solid #edf0ef; border-bottom: 1px solid #edf0ef; color: #33434b; font-size: 11px; line-height: 1.25; }
+    body.png-export .quote-meta strong { color: #0F4C5C; font-weight: 700; }
+    body.png-export .price-grid { gap: 6px; margin-top: 4px; }
+    body.png-export .price-grid > div { padding: 4px 7px; border-color: #e4e9e6; border-radius: 5px; }
+    body.png-export .price-grid > div > div:first-child { font-size: 10px; }
+    body.png-export .price { margin-top: 2px; font-size: 15px; }
+    body.png-export .breakdown { margin-top: 4px; color: #64736d; font-size: 10px; line-height: 1.25; }
+    body.png-export .authorizing-staff { margin-top: 8px; }
+    body.png-export .authorizing-staff h2 { margin-bottom: 3px; }
+    body.png-export .authorizing-staff-fields input,
+    body.png-export .authorizing-staff-fields select { height: 30px; font-size: 11px; }
+    body.png-export .authorizing-signature small { margin-top: 2px; }
+    body.png-export footer { margin: auto auto 0; padding-top: 12px; font-size: 10px; line-height: 1.35; }
+    #toast {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(440px, calc(100vw - 40px));
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #0F4C5C;
+      box-shadow: 0 4px 16px rgb(35 49 58 / 22%);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    #toast[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -388,7 +519,7 @@
       </div>
     </header>
 
-    <div class="information-box" style="margin-bottom: 22px;">
+    <div class="information-box customer-information" style="margin-bottom: 22px;">
       <div class="customer-grid">
         <div class="information-field">
           <label for="customerName">Customer Name</label>
@@ -399,56 +530,63 @@
           <input id="wholesaler" type="tel" inputmode="tel" autocomplete="off" disabled>
         </div>
       </div>
-      <div class="vehicle-grid">
-        <div class="information-field wholesaler-field">
-          <label for="vehicleYear">Supplier</label>
-          <input id="vehicleYear" type="text" autocomplete="off" disabled>
-        </div>
-        <div class="information-field">
-          <label for="vehicleMake">Make</label>
-          <input id="vehicleMake" type="text" autocomplete="off" disabled>
-        </div>
-        <div class="information-field">
-          <label for="vehicleModel">Model</label>
-          <input id="vehicleModel" type="text" autocomplete="off" disabled>
-        </div>
-        <div class="information-field">
-          <label for="vehicleTrim">Size</label>
-          <input id="vehicleTrim" type="text" autocomplete="off" disabled>
-        </div>
-      </div>
     </div>
 
     <section aria-label="Tire pricing calculator">
-      <section class="results" aria-labelledby="resultsTitle" aria-live="polite">
-        <div class="results-head">
-          <h2 id="resultsTitle">OTD Pricing Per Tire</h2>
-          <span class="retail-price" id="retailPrice" aria-live="polite"></span>
-        </div>
-        <div class="controls">
-          <div>
-            <label for="wholesale">Wholesale Price</label>
-            <div class="input-wrap">
-              <input id="wholesale" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" disabled>
+      <div class="pricing-heading">
+        <h2>OTD Pricing Per Tire</h2>
+        <button class="quote-action" id="addQuote" type="button" tabindex="-1" aria-label="Add option" title="Add option">+</button>
+      </div>
+      <div class="quote-list" id="quoteList">
+        <section class="results quote-card" aria-label="OTD tire quote">
+          <div class="quote-toolbar">
+            <button class="quote-toggle" type="button" aria-expanded="true">
+              <span class="quote-option">Option 1</span>
+              <span class="quote-toggle-hint">Hide details</span>
+            </button>
+            <span class="retail-price" aria-live="polite"></span>
+            <button class="quote-action remove-quote" type="button" tabindex="-1" aria-label="Remove quote" title="Remove quote">×</button>
+          </div>
+          <p class="quote-summary"></p>
+          <p class="quote-summary quote-summary-pricing"></p>
+          <div class="vehicle-grid quote-fields">
+            <div class="information-field wholesaler-field">
+              <label>Supplier<input class="supplier-input" type="text" autocomplete="off" disabled></label>
+            </div>
+            <div class="information-field">
+              <label>Make<input class="make-input" type="text" autocomplete="off" disabled></label>
+            </div>
+            <div class="information-field">
+              <label>Model<input class="model-input" type="text" autocomplete="off" disabled></label>
+            </div>
+            <div class="information-field">
+              <label>Size<input class="size-input" type="text" autocomplete="off" disabled></label>
             </div>
           </div>
-          <label class="tax-choice" for="taxExempt">
-            <input id="taxExempt" type="checkbox" disabled>
-            Native Status (5% GST)
-          </label>
-          <label class="tax-choice" for="over20">
-            <input id="over20" type="checkbox" disabled>
-            20" And Over Tires
-          </label>
-        </div>
-        <div class="price-grid">
-          <div><div>1 Tire</div><div class="price" id="price1">—</div></div>
-          <div><div>2 Tires</div><div class="price" id="price2">—</div></div>
-          <div><div>4 Tires</div><div class="price" id="price4">—</div></div>
-        </div>
-        <p class="breakdown" id="breakdown"></p>
-        <p class="message" id="message" role="status"></p>
-      </section>
+          <div class="controls">
+            <div>
+              <label>Wholesale Price
+                <input class="wholesale-input" type="text" inputmode="decimal" pattern="[0-9]*[.]?[0-9]*" autocomplete="off" disabled>
+              </label>
+            </div>
+            <label class="tax-choice">
+              <input class="tax-exempt-input" type="checkbox" disabled>
+              Native Status (5% GST)
+            </label>
+            <label class="tax-choice">
+              <input class="over20-input" type="checkbox" disabled>
+              20&quot; And Over Tires
+            </label>
+          </div>
+          <div class="price-grid">
+            <div><div>1 Tire</div><div class="price" data-quantity="1">—</div></div>
+            <div><div>2 Tires</div><div class="price" data-quantity="2">—</div></div>
+            <div><div>4 Tires</div><div class="price" data-quantity="4">—</div></div>
+          </div>
+          <p class="breakdown"></p>
+          <p class="message" role="status"></p>
+        </section>
+      </div>
     </section>
     <section class="authorizing-staff" aria-labelledby="authorizingStaffTitle">
       <h2 id="authorizingStaffTitle">Authorizing Staff</h2>
@@ -471,15 +609,19 @@
   <footer>
     <strong>Note:</strong> Prices shown are an OTD (Out The Door) price. This price includes mounting, balancing, valve stems, and all applicable environmental fees and taxes. Prices listed are guaranteed for 30 days from the date of this quote. Price may vary +/- $12 to $23 due to the cost of valve stems ranging from $2.00 to $10.00. $5.00 stems are assumed. 
   </footer>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="./html2canvas-1.4.1.min.js"></script>
   <script>
     (() => {
-      const wholesaleInput = document.getElementById('wholesale');
       const telephoneInput = document.getElementById('wholesaler');
       const authorizingStaffInput = document.getElementById('authorizingStaff');
-      const gatedInputs = [...document.querySelectorAll('input:not(#authorizingInitials)')];
-      const gatedTaxChoices = [...document.querySelectorAll('.tax-choice')];
+      const quoteList = document.getElementById('quoteList');
+      const addQuoteButton = document.getElementById('addQuote');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      const getGatedInputs = () => [...document.querySelectorAll('input:not(#authorizingInitials)')];
+      const getGatedTaxChoices = () => [...document.querySelectorAll('.tax-choice')];
       const currentDate = document.getElementById('currentDate');
       if (currentDate) {
         const now = new Date();
@@ -488,11 +630,6 @@
         const year = String(now.getFullYear());
         currentDate.textContent = `${month} ${day} ${year}`;
       }
-      const taxExemptInput = document.getElementById('taxExempt');
-      const over20Input = document.getElementById('over20');
-      const message = document.getElementById('message');
-      const breakdown = document.getElementById('breakdown');
-      const retailPrice = document.getElementById('retailPrice');
       const customerViewButton = document.querySelector('.brand-logo');
       const brandContact = document.querySelector('.brand-contact');
       const menuToggle = document.getElementById('menuToggle');
@@ -505,9 +642,10 @@
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
-      const textInputs = [...document.querySelectorAll('input[type="text"], input[type="tel"], input[type="number"]')];
+      const getTextInputs = () => [...document.querySelectorAll('input[type="text"], input[type="tel"], input[type="number"]')];
       const baseFontSizes = new WeakMap();
       const baseInputPadding = new WeakMap();
+      const lastWholesaleValues = new WeakMap();
       const measureCanvas = document.createElement('canvas');
       const measureContext = measureCanvas.getContext('2d');
 
@@ -515,37 +653,38 @@
         const isAuthorized = Boolean(authorizingStaffInput.value);
         authorizingStaffInput.closest('.authorizing-staff-fields')
           .classList.toggle('has-selection', isAuthorized);
-        gatedInputs.forEach((input) => {
+        getGatedInputs().forEach((input) => {
           input.disabled = !isAuthorized;
           if (!isAuthorized) {
             if (input.type === 'checkbox') {
               input.checked = input.defaultChecked;
             } else {
               input.value = input.defaultValue;
+              if (input.matches('.wholesale-input')) lastWholesaleValues.set(input, input.value);
             }
           }
         });
         const authorizingInitials = document.getElementById('authorizingInitials');
         if (!isAuthorized) authorizingInitials.value = authorizingInitials.defaultValue;
-        gatedTaxChoices.forEach((choice) => {
+        getGatedTaxChoices().forEach((choice) => {
           choice.classList.toggle('is-disabled', !isAuthorized);
         });
+        addQuoteButton.disabled = !isAuthorized;
         if (!isAuthorized) {
-          textInputs.forEach(fitInputText);
+          getTextInputs().forEach(fitInputText);
           updatePrices();
         }
       }
 
-      textInputs.forEach((input) => {
-        const styles = getComputedStyle(input);
-        baseFontSizes.set(input, parseFloat(styles.fontSize));
-        baseInputPadding.set(input, {
-          left: parseFloat(styles.paddingLeft),
-          right: parseFloat(styles.paddingRight)
-        });
-      });
-
       function fitInputText(input) {
+        if (!baseFontSizes.has(input)) {
+          const styles = getComputedStyle(input);
+          baseFontSizes.set(input, parseFloat(styles.fontSize));
+          baseInputPadding.set(input, {
+            left: parseFloat(styles.paddingLeft),
+            right: parseFloat(styles.paddingRight)
+          });
+        }
         const baseFontSize = baseFontSizes.get(input);
         const basePadding = baseInputPadding.get(input);
         input.style.fontSize = `${baseFontSize}px`;
@@ -623,16 +762,24 @@
         menuToggle.setAttribute('aria-label', 'Open options');
       }
 
+      function showToast(text) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = text;
+        toast.hidden = false;
+        toastTimer = window.setTimeout(() => { toast.hidden = true; }, 5000);
+      }
+
       function clearFormState() {
         authorizingStaffInput.value = '';
-        gatedInputs.forEach((input) => {
+        getGatedInputs().forEach((input) => {
           if (input.type === 'checkbox') input.checked = false;
           else input.value = '';
+          if (input.matches('.wholesale-input')) lastWholesaleValues.set(input, '');
         });
         document.body.classList.remove('customer-view');
         closeMenu();
         updateStaffGate();
-        textInputs.forEach(fitInputText);
+        getTextInputs().forEach(fitInputText);
         updatePrices();
       }
 
@@ -658,59 +805,78 @@
 
       async function saveEmployeePng() {
         closeMenu();
+        toast.hidden = true;
+        window.clearTimeout(toastTimer);
         const fileName = makePngFileName();
         let fileHandlePromise = null;
-        try {
-          if (typeof window.showSaveFilePicker === 'function') {
+        if (location.protocol !== 'file:' && window.isSecureContext && typeof window.showSaveFilePicker === 'function') {
+          try {
             fileHandlePromise = window.showSaveFilePicker({
               suggestedName: fileName,
               types: [{ description: 'PNG image', accept: { 'image/png': ['.png'] } }]
-            }).catch((error) => {
-              if (error.name === 'AbortError') return null;
-              throw error;
-            });
+            }).then(
+              (fileHandle) => ({ fileHandle }),
+              (error) => ({ error })
+            );
+          } catch (error) {
+            fileHandlePromise = Promise.resolve({ error });
           }
+        }
+        try {
           if (typeof window.html2canvas !== 'function') {
             throw new Error('The PNG capture library did not load.');
           }
-          const canvas = await window.html2canvas(document.body, {
+          document.body.classList.add('png-export');
+          let captureHeight;
+          try {
+            captureHeight = Math.max(1056, Math.ceil(document.body.scrollHeight));
+          } finally {
+            document.body.classList.remove('png-export');
+          }
+          let renderedHeight = captureHeight;
+          const renderOptions = {
             backgroundColor: '#FEFEFE',
             scale: 2,
             width: 816,
-            height: 1056,
+            height: captureHeight,
             windowWidth: 816,
-            windowHeight: 1056,
+            windowHeight: captureHeight,
             scrollX: 0,
             scrollY: 0,
+            ignoreElements: (element) => element.classList?.contains('brand-logo'),
             onclone: (clonedDocument) => {
               clonedDocument.body.classList.remove('customer-view');
               clonedDocument.body.classList.add('png-export');
+              clonedDocument.querySelectorAll('.quote-card').forEach((quote) => {
+                quote.classList.remove('is-collapsed');
+              });
               const originalFields = document.querySelectorAll(
-                '.information-field input[type="text"], .information-field input[type="tel"], .information-field input[type="number"], #wholesale, #authorizingInitials'
+                '.information-field input[type="text"], .information-field input[type="tel"], #authorizingInitials'
               );
               const clonedFields = clonedDocument.querySelectorAll(
-                '.information-field input[type="text"], .information-field input[type="tel"], .information-field input[type="number"], #wholesale, #authorizingInitials'
+                '.information-field input[type="text"], .information-field input[type="tel"], #authorizingInitials'
               );
               originalFields.forEach((originalField, index) => {
                 const clonedField = clonedFields[index];
-                const styles = getComputedStyle(originalField);
+                const styles = clonedDocument.defaultView.getComputedStyle(clonedField);
                 const fieldText = clonedDocument.createElement('div');
+                if (originalField.id !== 'authorizingInitials') fieldText.className = 'png-static-value';
                 fieldText.textContent = originalField.value;
                 Object.assign(fieldText.style, {
                   display: 'flex',
                   alignItems: 'center',
                   width: styles.width,
-                  height: styles.height,
+                  height: originalField.id === 'authorizingInitials' ? styles.height : 'auto',
                   boxSizing: styles.boxSizing,
-                  marginTop: styles.marginTop,
-                  paddingLeft: styles.paddingLeft,
-                  paddingRight: styles.paddingRight,
-                  border: styles.border,
-                  borderRadius: styles.borderRadius,
-                  background: styles.background,
+                  marginTop: '0',
+                  paddingLeft: originalField.id === 'authorizingInitials' ? styles.paddingLeft : '0',
+                  paddingRight: originalField.id === 'authorizingInitials' ? styles.paddingRight : '0',
+                  border: originalField.id === 'authorizingInitials' ? styles.border : '0',
+                  borderRadius: '0',
+                  background: 'transparent',
                   color: styles.color,
                   fontFamily: styles.fontFamily,
-                  fontSize: styles.fontSize,
+                  fontSize: originalField.id === 'authorizingInitials' ? styles.fontSize : '12px',
                   fontWeight: styles.fontWeight,
                   fontStyle: styles.fontStyle,
                   letterSpacing: styles.letterSpacing,
@@ -736,15 +902,15 @@
                 display: 'flex',
                 alignItems: 'center',
                 width: staffStyles.width,
-                height: staffStyles.height,
+                height: '30px',
                 boxSizing: staffStyles.boxSizing,
-                padding: staffStyles.padding,
+                padding: '0 8px',
                 border: staffStyles.border,
-                borderRadius: staffStyles.borderRadius,
+                borderRadius: '5px',
                 background: staffStyles.background,
                 color: staffStyles.color,
                 fontFamily: staffStyles.fontFamily,
-                fontSize: staffStyles.fontSize,
+                fontSize: '11px',
                 fontWeight: staffStyles.fontWeight,
                 lineHeight: staffStyles.lineHeight,
                 whiteSpace: 'pre',
@@ -753,55 +919,120 @@
               clonedStaff.replaceWith(staffText);
               const clonedContact = clonedDocument.querySelector('.brand-contact');
               if (clonedContact) clonedContact.style.fontSize = '';
+              clonedDocument.querySelector('.brand-logo')?.remove();
+              clonedDocument.querySelector('.brand-header').style.gap = '0';
+
+              const originalQuotes = document.querySelectorAll('.quote-card');
+              clonedDocument.querySelectorAll('.quote-card').forEach((clonedQuote, index) => {
+                const originalQuote = originalQuotes[index];
+                const wholesaleValue = Number(originalQuote.querySelector('.wholesale-input').value);
+                const wholesaleText = Number.isFinite(wholesaleValue) && wholesaleValue > 0
+                  ? currency.format(wholesaleValue)
+                  : '—';
+                const isNative = originalQuote.querySelector('.tax-exempt-input').checked;
+                const isOver20 = originalQuote.querySelector('.over20-input').checked;
+                const meta = clonedDocument.createElement('div');
+                meta.className = 'quote-meta';
+
+                const addMeta = (label, value) => {
+                  const item = clonedDocument.createElement('span');
+                  const strong = clonedDocument.createElement('strong');
+                  strong.textContent = label;
+                  item.append(strong, ` ${value}`);
+                  meta.append(item);
+                };
+
+                addMeta('WHOLESALE', wholesaleText);
+                addMeta('TAX', isNative ? 'Native · 5% GST' : '13% HST');
+                addMeta('RIM', isOver20 ? '20″ And Over' : 'Under 20″');
+                clonedQuote.querySelector('.controls').replaceWith(meta);
+              });
+              renderedHeight = Math.max(1056, Math.ceil(clonedDocument.body.scrollHeight));
             }
-          });
+          };
+          let canvas = await window.html2canvas(document.body, renderOptions);
+          if (renderedHeight > captureHeight) {
+            captureHeight = renderedHeight;
+            canvas = await window.html2canvas(document.body, {
+              ...renderOptions,
+              height: captureHeight,
+              windowHeight: captureHeight
+            });
+          }
+          if (canvas.height > renderedHeight * 2) {
+            const trimmed = document.createElement('canvas');
+            trimmed.width = canvas.width;
+            trimmed.height = renderedHeight * 2;
+            trimmed.getContext('2d').drawImage(canvas, 0, 0);
+            canvas = trimmed;
+          }
           const blob = await canvasToBlob(canvas);
+
+          let savedWithPicker = false;
           if (fileHandlePromise) {
-            const fileHandle = await fileHandlePromise;
-            if (!fileHandle) return;
-            const writable = await fileHandle.createWritable();
-            await writable.write(blob);
-            await writable.close();
-          } else {
+            const pickerResult = await fileHandlePromise;
+            if (pickerResult.error?.name === 'AbortError') return;
+            if (pickerResult.fileHandle) {
+              try {
+                const fileHandle = pickerResult.fileHandle;
+              const writable = await fileHandle.createWritable();
+              await writable.write(blob);
+              await writable.close();
+              savedWithPicker = true;
+              } catch (error) {
+                // If writing is blocked, fall back to a normal browser download.
+              }
+            }
+          }
+
+          if (!savedWithPicker) {
             const imageUrl = URL.createObjectURL(blob);
             const downloadLink = document.createElement('a');
             downloadLink.href = imageUrl;
             downloadLink.download = fileName;
+            downloadLink.style.display = 'none';
+            document.body.append(downloadLink);
             downloadLink.click();
-            window.setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
+            downloadLink.remove();
+            window.setTimeout(() => URL.revokeObjectURL(imageUrl), 60000);
+            showToast('PNG download started. Check your Downloads folder.');
+          } else {
+            showToast('PNG saved successfully.');
           }
         } catch (error) {
-          if (error.name !== 'AbortError') {
-            message.textContent = `Unable to save PNG: ${error.message}`;
-          }
+          showToast(`Unable to save PNG: ${error.message}`);
         }
       }
 
-      function showEmpty() {
-        for (const quantity of [1, 2, 4]) {
-          document.getElementById(`price${quantity}`).textContent = '—';
-        }
-        breakdown.textContent = '';
-        retailPrice.textContent = '';
+      function showEmpty(quote) {
+        quote.querySelectorAll('.price').forEach((price) => {
+          price.textContent = '—';
+        });
+        quote.querySelector('.breakdown').textContent = '';
+        quote.querySelector('.retail-price').textContent = '';
       }
 
-      function updatePrices() {
+      function updateQuotePrices(quote) {
+        const wholesaleInput = quote.querySelector('.wholesale-input');
+        const message = quote.querySelector('.message');
+        const breakdown = quote.querySelector('.breakdown');
+        const retailPrice = quote.querySelector('.retail-price');
         message.textContent = '';
         const rawValue = wholesaleInput.value.trim();
         if (!rawValue) {
-          showEmpty();
+          showEmpty(quote);
           return;
         }
 
         const inputCents = Math.round(Number(rawValue) * 100);
         if (!Number.isFinite(inputCents) || inputCents <= 0) {
-          showEmpty();
+          showEmpty(quote);
           message.textContent = 'Enter a valid price greater than $0.';
           return;
         }
 
         const wholesale = inputCents / 100;
-        const over20 = over20Input.checked;
+        const over20 = quote.querySelector('.over20-input').checked;
         let tier;
 
         // Per Tier Markup Maths; the numbers on the left are 20+, the numbers on the right are under-20. The markupType may be 'fixed' or 'rate' depending on a flat markup or percentage markup.
@@ -851,18 +1082,97 @@
           '$6 Tire Tax'
         ];
 
-        const taxRate = taxExemptInput.checked ? 0.05 : 0.13;
+        const taxExempt = quote.querySelector('.tax-exempt-input').checked;
+        const taxRate = taxExempt ? 0.05 : 0.13;
         const perTireCents = Math.round(subtotal * (1 + taxRate) * 100);
-        const taxMultiplier = taxExemptInput.checked ? '1.05' : '1.13';
+        const taxMultiplier = taxExempt ? '1.05' : '1.13';
         const wholesaleText = currency.format(wholesale);
         const markupLine = markupText.startsWith('×')
           ? `${wholesaleText} ${markupText}`
           : `${wholesaleText} + ${markupText}`;
-        breakdown.textContent = `${markupLine} + ${feeParts.join(' + ')} × ${taxMultiplier} (${taxExemptInput.checked ? '5% GST' : '13% HST'})`;
+        breakdown.textContent = `${markupLine} + ${feeParts.join(' + ')} × ${taxMultiplier} (${taxExempt ? '5% GST' : '13% HST'})`;
 
-         for (const quantity of [1, 2, 4]) {
-          document.getElementById(`price${quantity}`).textContent = currency.format((perTireCents * quantity) / 100);
-        }
+        quote.querySelectorAll('.price').forEach((price) => {
+          const quantity = Number(price.dataset.quantity);
+          price.textContent = currency.format((perTireCents * quantity) / 100);
+        });
+      }
+
+      function updateQuoteSummary(quote) {
+        const supplier = quote.querySelector('.supplier-input').value.trim();
+        const parts = ['.make-input', '.model-input', '.size-input']
+          .map((selector) => quote.querySelector(selector).value.trim())
+          .filter(Boolean);
+        if (supplier) parts.unshift(`Supplier: ${supplier}`);
+        quote.querySelector('.quote-summary').textContent = parts.length
+          ? parts.join(' · ')
+          : 'No tire details entered';
+        const wholesaleValue = quote.querySelector('.wholesale-input').value.trim();
+        const wholesale = wholesaleValue && Number.isFinite(Number(wholesaleValue))
+          ? currency.format(Number(wholesaleValue))
+          : '—';
+        const tax = quote.querySelector('.tax-exempt-input').checked ? '5% GST' : '13% HST';
+        const tireSize = quote.querySelector('.over20-input').checked ? '20″ and over' : 'Under 20″';
+        quote.querySelector('.quote-summary-pricing').textContent = `Wholesale: ${wholesale} · Tax: ${tax} · Tires: ${tireSize}`;
+      }
+
+      function setQuoteExpanded(quote, expanded) {
+        quote.classList.toggle('is-collapsed', !expanded);
+        const toggle = quote.querySelector('.quote-toggle');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.querySelector('.quote-toggle-hint').textContent = expanded ? 'Hide details' : 'Edit details';
+        updateQuoteSummary(quote);
+        if (expanded) quote.querySelectorAll('input[type="text"], input[type="number"]').forEach(fitInputText);
+      }
+
+      function updateOptionLabels() {
+        quoteList.querySelectorAll('.quote-card').forEach((quote, index) => {
+          const label = `Option ${index + 1}`;
+          quote.setAttribute('aria-label', label);
+          quote.querySelector('.quote-option').textContent = label;
+          quote.querySelector('.remove-quote').setAttribute('aria-label', `Remove ${label}`);
+          updateQuoteSummary(quote);
+        });
+      }
+
+      function updatePrices() {
+        quoteList.querySelectorAll('.quote-card').forEach((quote) => {
+          updateQuotePrices(quote);
+          updateQuoteSummary(quote);
+        });
+      }
+
+      function updateRemoveQuoteButtons() {
+        const canRemove = quoteList.querySelectorAll('.quote-card').length > 1;
+        quoteList.querySelectorAll('.remove-quote').forEach((button) => {
+          button.hidden = !canRemove;
+        });
+      }
+
+      function addQuote() {
+        const firstQuote = quoteList.querySelector('.quote-card');
+        const newQuote = firstQuote.cloneNode(true);
+        quoteList.querySelectorAll('.quote-card').forEach((quote) => setQuoteExpanded(quote, false));
+        newQuote.querySelectorAll('input').forEach((input) => {
+          if (input.type === 'checkbox') {
+            const original = firstQuote.querySelector(`.${input.className}`);
+            input.checked = original.checked;
+            input.defaultChecked = original.defaultChecked;
+          } else {
+            input.value = '';
+            input.defaultValue = '';
+          }
+        });
+        newQuote.querySelectorAll('.price').forEach((price) => { price.textContent = '—'; });
+        newQuote.querySelector('.retail-price').textContent = '';
+        newQuote.querySelector('.breakdown').textContent = '';
+        newQuote.querySelector('.message').textContent = '';
+        quoteList.append(newQuote);
+        setQuoteExpanded(newQuote, true);
+        updateOptionLabels();
+        updateRemoveQuoteButtons();
+        getTextInputs().filter((input) => newQuote.contains(input)).forEach(fitInputText);
+        newQuote.querySelector('.supplier-input').focus();
       }
 
       customerViewButton.addEventListener('click', () => {
@@ -899,13 +1209,66 @@
         void saveEmployeePng();
       });
 
+      addQuoteButton.addEventListener('click', addQuote);
+      quoteList.addEventListener('click', (event) => {
+        const toggle = event.target.closest('.quote-toggle');
+        if (toggle) {
+          const quote = toggle.closest('.quote-card');
+          const expanded = quote.classList.contains('is-collapsed');
+          if (expanded) {
+            quoteList.querySelectorAll('.quote-card').forEach((other) => {
+              if (other !== quote) setQuoteExpanded(other, false);
+            });
+          }
+          setQuoteExpanded(quote, expanded);
+          return;
+        }
+        const removeButton = event.target.closest('.remove-quote');
+        if (!removeButton || quoteList.querySelectorAll('.quote-card').length <= 1) return;
+        removeButton.closest('.quote-card').remove();
+        updateOptionLabels();
+        updateRemoveQuoteButtons();
+        updatePrices();
+      });
+      quoteList.addEventListener('beforeinput', (event) => {
+        const input = event.target;
+        if (!input.matches('.wholesale-input')) return;
+        if (/^\d*\.?\d*$/.test(input.value)) lastWholesaleValues.set(input, input.value);
+        if (!event.inputType.startsWith('insert') || event.data == null) return;
+        const nextValue = input.value.slice(0, input.selectionStart) + event.data + input.value.slice(input.selectionEnd);
+        if (!/^\d*\.?\d*$/.test(nextValue)) event.preventDefault();
+      });
+      quoteList.addEventListener('input', (event) => {
+        const input = event.target;
+        const quote = input.closest('.quote-card');
+        if (!quote) return;
+        if (input.matches('.wholesale-input')) {
+          if (!/^\d*\.?\d*$/.test(input.value)) {
+            const cursor = input.selectionStart;
+            input.value = lastWholesaleValues.get(input) ?? '';
+            input.setSelectionRange(Math.min(cursor, input.value.length), Math.min(cursor, input.value.length));
+          } else {
+            lastWholesaleValues.set(input, input.value);
+          }
+        }
+        fitInputText(input);
+        if (input.matches('.supplier-input, .make-input, .model-input, .size-input, .wholesale-input')) updateQuoteSummary(quote);
+        if (input.matches('.wholesale-input')) updateQuotePrices(quote);
+      });
+      quoteList.addEventListener('change', (event) => {
+        const input = event.target;
+        if (!input.matches('.tax-exempt-input, .over20-input')) return;
+        const quote = input.closest('.quote-card');
+        updateQuotePrices(quote);
+        updateQuoteSummary(quote);
+      });
+
       authorizingStaffInput.addEventListener('change', updateStaffGate);
       clearFormState();
       window.addEventListener('pageshow', clearFormState);
-      wholesaleInput.addEventListener('input', updatePrices);
-      taxExemptInput.addEventListener('change', updatePrices);
-      over20Input.addEventListener('change', updatePrices);
-      textInputs.forEach((input) => {
+      updateOptionLabels();
+      updateRemoveQuoteButtons();
+      getTextInputs().filter((input) => !quoteList.contains(input)).forEach((input) => {
         if (input === telephoneInput) {
           input.addEventListener('input', () => formatTelephoneInput(input));
           formatTelephoneInput(input);
@@ -917,7 +1280,7 @@
 
       // Reapply text fitting when the browser or card width changes.
       window.addEventListener('resize', () => {
-        textInputs.forEach(fitInputText);
+        getTextInputs().forEach(fitInputText);
         fitBrandContact();
       });
       fitBrandContact();
