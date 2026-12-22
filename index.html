@@ -90,7 +90,8 @@
     .menu-item:hover { background: #f1f3f2; }
     .brand-contact { margin: 2px 0 0; color: #64736d; font-size: 12px; line-height: 1.45; }
     .customer-view .controls { display: none; }
-    .customer-view .shared-options { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr); }
+    .customer-view .shared-options .tax-choice { display: none; }
+    .customer-view .shared-options { grid-template-columns: minmax(0, 1fr); }
     .customer-view .breakdown { display: none; }
     .customer-view #addQuote, .customer-view .remove-quote { display: none; }
     .customer-view .quote-toggle { pointer-events: none; cursor: default; }
@@ -440,7 +441,9 @@
       main, footer { width: 100%; }
       .brand-header { margin-bottom: 10px; }
       .action-menu { display: none !important; }
-      .shared-options { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr); gap: 6px; margin-bottom: 10px; }
+      .shared-options .tax-choice { display: none !important; }
+      .shared-options, .customer-view .shared-options { grid-template-columns: minmax(0, 1fr); }
+      .shared-options { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 10px; }
       .shared-options .tax-choice { min-height: 34px; gap: 6px; padding: 4px 7px; border-radius: 6px; font-size: 11px; }
       .shared-options .tax-choice input { width: 16px; height: 16px; }
       .wholesaler-field { display: none !important; }
