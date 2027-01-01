@@ -1109,12 +1109,12 @@
           };
         }
 
-        // Shared subtotal formula: wholesale markup + mount + balance + $5 stem + $6 tire tax.
+        // Shared subtotal formula: wholesale markup + mount + balance + $5 stem + $8.50 tire tax.
         const markedUpWholesale = tier.markupType === 'fixed'
           ? wholesale + tier.markup
           : wholesale * tier.markup;
         retailPrice.textContent = `Our Retail: ${currency.format(markedUpWholesale)}`;
-        const subtotal = markedUpWholesale + tier.mount + tier.balance + 5 + 6; // NOTE to bradley: the latter two are valve stem and tire tax.
+        const subtotal = markedUpWholesale + tier.mount + tier.balance + 5 + 8.50; // NOTE to bradley: the latter two are valve stem and tire tax.
         const markupText = tier.markupType === 'fixed'
           ? `$${tier.markup} Markup`
           : `× ${tier.markup} Markup`;
@@ -1122,7 +1122,7 @@
           ...(tier.mount ? [`$${tier.mount} Mount`] : []),
           ...(tier.balance ? [`$${tier.balance} Balance`] : []),
           '$5 Stem',
-          '$6 Tire Tax'
+          '$8.50 Tire Tax'
         ];
 
         const taxExempt = taxExemptInput.checked;
